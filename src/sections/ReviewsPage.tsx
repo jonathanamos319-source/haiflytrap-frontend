@@ -274,7 +274,7 @@ export function ReviewsPage() {
 
                 {/* Lower Abdomen (Tail) */}
                 <div className="absolute bottom-[8%] left-1/2 -translate-x-1/2 w-[20%] h-[25%] rounded-[50%_50%_45%_45%] overflow-hidden shadow-xl z-10 animate-fly-antenna-1 hover:scale-[1.05] transition-transform duration-300 border-[3px] border-white group">
-                  <img src="/images/a carton.png" alt="Haifly Carton" className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" />
+                  <img src="/images/a carton.png" alt="Haifly Carton" className="w-full h-full object-cover object-bottom group-hover:scale-110 transition-transform duration-700" />
                 </div>
 
                 {/* Left Wing (Angled backwards) */}

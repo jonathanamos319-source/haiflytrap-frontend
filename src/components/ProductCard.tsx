@@ -31,6 +31,8 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
     return `₦${price.toLocaleString()}`;
   };
 
+  const objectPositionClass = product.image.toLowerCase().includes('carton') ? 'object-bottom' : '';
+
   if (variant === 'horizontal') {
     return (
       <div 
@@ -43,7 +45,7 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
             src={optimizeCloudinaryUrl(product.image)}
             alt={product.name}
             loading="lazy"
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover ${objectPositionClass}`}
           />
           {(product.manualOutOfStock || product.isLimited) && (
             <div className="absolute top-0 left-0 right-0 overflow-hidden h-5 flex items-center z-20 shadow-sm">
@@ -104,7 +106,7 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
             src={optimizeCloudinaryUrl(product.image)}
             alt={product.name}
             loading="lazy"
-            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+            className={`w-full h-full object-cover ${objectPositionClass} group-hover:scale-105 transition-transform duration-500`}
           />
           {(product.manualOutOfStock || product.isLimited) ? (
             <div className="absolute bottom-0 left-0 right-0 overflow-hidden h-7 flex items-center z-20 shadow-sm">
@@ -175,7 +177,7 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
           src={optimizeCloudinaryUrl(product.image)}
           alt={product.name}
           loading="lazy"
-          className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+          className={`w-full h-full object-cover ${objectPositionClass} group-hover:scale-105 transition-transform duration-500`}
         />
         
         {/* Dynamic Status Carousel/Banner */}

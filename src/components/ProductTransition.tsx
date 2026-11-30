@@ -140,7 +140,7 @@ export function ProductTransition() {
       >
         <img
           src={transitionData.image || ''}
-          className="w-full h-full object-cover"
+          className={`w-full h-full object-cover ${transitionData.image?.toLowerCase().includes('carton') ? 'object-bottom' : ''}`}
           alt="transitioning product"
         />
       </div>

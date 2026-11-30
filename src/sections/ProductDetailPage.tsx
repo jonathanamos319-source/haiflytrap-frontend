@@ -100,6 +100,9 @@ export function ProductDetailPage() {
     ? selectedProduct.images 
     : [selectedProduct.image]).map(optimizeCloudinaryUrl);
 
+  const getObjectPositionClass = (src?: string) =>
+    src?.toLowerCase().includes('carton') ? 'object-bottom' : '';
+
   return (
     <div className="min-h-screen bg-surface overflow-x-hidden">
       {/* Breadcrumb */}
@@ -151,7 +154,7 @@ export function ProductDetailPage() {
                 id="product-detail-hero-image"
                 src={productImages[selectedImage]}
                 alt={selectedProduct.name}
-                className={`w-full h-full object-cover transition-opacity duration-300 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
+                className={`w-full h-full object-cover ${getObjectPositionClass(productImages[selectedImage])} transition-opacity duration-300 ${isTransitioning ? 'opacity-0' : 'opacity-100'}`}
               />
             </div>
             <div className="grid grid-cols-4 gap-3">
@@ -163,7 +166,7 @@ export function ProductDetailPage() {
                     selectedImage === i ? 'border-forest' : 'border-transparent'
                   }`}
                 >
-                  <img src={img} alt="" loading="lazy" className="w-full h-full object-cover" />
+                  <img src={img} alt="" loading="lazy" className={`w-full h-full object-cover ${getObjectPositionClass(img)}`} />
                 </button>
               ))}
             </div>
