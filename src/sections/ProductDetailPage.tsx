@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useStore } from '@/hooks/useStore';
 import { ProductCard } from '@/components/ProductCard';
 import { optimizeCloudinaryUrl } from '@/utils/cloudinary';
+import { formatNairaPrice, getDisplayOriginalPrice } from '@/utils/pricing';
 import { 
   ArrowLeft, 
   Star, 
@@ -65,11 +66,15 @@ export function ProductDetailPage() {
     .filter(p => p.category === selectedProduct.category && p.id !== selectedProduct.id)
     .slice(0, 4);
 
-  const formatPrice = (price: number) => `₦${price.toLocaleString()}`;
-
   const currentPrice = selectedProduct.hasIndoorOutdoorVariants 
     ? (variant === 'indoor' ? selectedProduct.indoorPrice : selectedProduct.outdoorPrice) || selectedProduct.price
     : selectedProduct.price;
+  const slashedOriginalPrice = getDisplayOriginalPrice(
+    currentPrice,
+    selectedProduct.originalPrice,
+    selectedProduct.originalPriceLabel,
+    selectedProduct.priceLabel
+  );
 
   const handleAddToCart = () => {
     const productToCart = { 
@@ -88,7 +93,7 @@ export function ProductDetailPage() {
       const productName = selectedProduct.hasIndoorOutdoorVariants 
         ? `${selectedProduct.name} (${variant === 'indoor' ? 'Indoor' : 'Outdoor'})`
         : selectedProduct.name;
-      const text = `Hi, I want to buy ${quantity} unit(s) of ${productName} (Price: ${formatPrice(currentPrice)})`;
+      const text = `Hi, I want to buy ${quantity} unit(s) of ${productName} (Price: ${formatNairaPrice(currentPrice)})`;
       window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, '_blank');
       return;
     }
@@ -191,11 +196,11 @@ export function ProductDetailPage() {
 
             <div className="flex items-baseline gap-3 mb-4">
               <span className="text-3xl font-display font-bold text-forest">
-                {formatPrice(currentPrice)}
+                {formatNairaPrice(currentPrice)}
               </span>
-              {(selectedProduct.originalPriceLabel || selectedProduct.originalPrice) && (
+              {slashedOriginalPrice && (
                 <span className="text-lg text-muted-foreground strike-anim">
-                  {selectedProduct.originalPriceLabel || formatPrice(selectedProduct.originalPrice!)}
+                  {slashedOriginalPrice}
                 </span>
               )}
             </div>

@@ -175,7 +175,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     id: 'carton-bulk-001',
     name: 'Carton',
     category: 'accessories',
-    price: 100000,
+    price: 120000,
     image: '/images/a carton.png',
     description: 'Bulk carton pack for distributors and large facilities. Includes 6 units of Broadkiller Surface Spray.',
     rating: 4.8,

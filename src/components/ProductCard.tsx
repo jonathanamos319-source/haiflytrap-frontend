@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { ShoppingCart, Star, Heart, AlertCircle, Sparkles } from 'lucide-react';
 import { useStore } from '@/hooks/useStore';
 import { optimizeCloudinaryUrl } from '@/utils/cloudinary';
+import { formatNairaPrice, getDisplayOriginalPrice } from '@/utils/pricing';
 import type { Product } from '@/types';
 
 interface ProductCardProps {
@@ -27,11 +28,13 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
     addToCart(product);
   };
 
-  const formatPrice = (price: number) => {
-    return `₦${price.toLocaleString()}`;
-  };
-
   const objectPositionClass = product.image.toLowerCase().includes('carton') ? 'object-bottom' : '';
+  const slashedOriginalPrice = getDisplayOriginalPrice(
+    product.price,
+    product.originalPrice,
+    product.originalPriceLabel,
+    product.priceLabel
+  );
 
   if (variant === 'horizontal') {
     return (
@@ -80,10 +83,10 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
               <h3 className="font-display font-semibold text-forest truncate">{product.name}</h3>
             </div>
             <div className="text-left sm:text-right shrink-0 mt-1 sm:mt-0">
-              <p className="font-display font-bold text-forest">{product.priceLabel || formatPrice(product.price)}</p>
-              {(product.originalPriceLabel || product.originalPrice) && (
+              <p className="font-display font-bold text-forest">{product.priceLabel || formatNairaPrice(product.price)}</p>
+              {slashedOriginalPrice && (
                 <p className="text-xs text-muted-foreground strike-anim">
-                  {product.originalPriceLabel || formatPrice(product.originalPrice!)}
+                  {slashedOriginalPrice}
                 </p>
               )}
             </div>
@@ -153,10 +156,10 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
         <h3 className="font-display font-semibold text-forest text-sm truncate">{product.name}</h3>
         <div className="flex items-center justify-between mt-1">
           <div className="flex flex-col">
-            <p className="font-display font-bold text-forest">{product.priceLabel || formatPrice(product.price)}</p>
-            {(product.originalPriceLabel || product.originalPrice) && (
+            <p className="font-display font-bold text-forest">{product.priceLabel || formatNairaPrice(product.price)}</p>
+            {slashedOriginalPrice && (
               <p className="text-[10px] text-muted-foreground strike-anim">
-                {product.originalPriceLabel || formatPrice(product.originalPrice!)}
+                {slashedOriginalPrice}
               </p>
             )}
           </div>
@@ -242,10 +245,10 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
         
         <div className="flex items-center justify-between mt-auto gap-2">
           <div className="min-w-0">
-            <p className="font-display font-bold text-sm md:text-lg text-forest truncate">{product.priceLabel || formatPrice(product.price)}</p>
-            {(product.originalPriceLabel || product.originalPrice) && (
+            <p className="font-display font-bold text-sm md:text-lg text-forest truncate">{product.priceLabel || formatNairaPrice(product.price)}</p>
+            {slashedOriginalPrice && (
               <p className="text-[10px] md:text-sm text-muted-foreground strike-anim truncate">
-                {product.originalPriceLabel || formatPrice(product.originalPrice!)}
+                {slashedOriginalPrice}
               </p>
             )}
           </div>
