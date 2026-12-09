@@ -153,7 +153,7 @@ const DEFAULT_PRODUCTS: Product[] = [
     id: 'bk-spray-001',
     name: 'Broadkiller Surface Spray',
     category: 'organic-sprays',
-    price: 3000,
+    price: 3500,
     image: '/images/Broadkillersurefacespray.png',
     description: 'Premium odourless botanical insecticide safe for families and pets. Highly effective against flies, mosquitoes, and crawling insects.',
     rating: 5,
